@@ -1,4 +1,4 @@
-import { useQuery } from "@apollo/client"
+import { useQuery } from "@apollo/client/react"
 import { GET_EPISODES } from "@/graphql/queries"
 import { EpisodeProps } from "@/interfaces"
 import EpisodeCard from "@/components/common/EpisodeCard"
@@ -9,7 +9,7 @@ import { useEffect, useState } from "react"
 const Home: React.FC = () => {
 
   const [page, setPage] = useState<number>(1)
-  const { loading, error, data, refetch } = useQuery(GET_EPISODES, {
+  const { loading, error, data, refetch } = useQuery<{ episodes: { info: any; results: EpisodeProps[] } }>(GET_EPISODES, {
     variables: {
       page: page
     }
